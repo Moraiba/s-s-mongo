@@ -1,0 +1,30 @@
+
+services:
+  salud-service:
+    build:
+      context: ./../back-end/salud-service
+      dockerfile: ./../salud-service/salud-service.dockerfile
+    container_name: salud-service2
+    restart: always
+    ports:
+      - "8088:8080"                # API Go expuesta en 8088
+    env_file:
+      - .env                       # archivo con MONGO_URI y MONGO_DB
+    depends_on:
+      - mongodb
+
+  mongodb:
+    image: mongodb/mongodb-community-server:7.0-ubi8
+    container_name: mongodb2
+    restart: always
+    ports:
+      - "27017:27017"              # expone Mongo para pruebas locales
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=ape2025
+    volumes:
+      - mongodb_data:/data/db
+
+volumes:
+  mongodb_data:
+    driver: local
